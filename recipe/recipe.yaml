@@ -12,7 +12,7 @@ source:
   sha256: 90fd45b3987860b1ef73c5e40adf45f95032cd18a3bea0affb5602af591f3b3f
 
 build:
-  number: 0
+  number: 1
 
 outputs:
   # Python bindings (maturin/PyO3), published on PyPI as "rustypot".
@@ -24,6 +24,10 @@ outputs:
         - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
     requirements:
       build:
+        - if: build_platform != host_platform
+          then: python
+        - if: build_platform != host_platform
+          then: cross-python_${{ host_platform }}
         - ${{ stdlib('c') }}
         - ${{ compiler('c') }}
         - ${{ compiler('rust') }}
